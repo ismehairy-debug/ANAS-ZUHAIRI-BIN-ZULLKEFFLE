@@ -3,29 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Invitation - Professional Portal</title>
+    <title>Majlis Kesyukuran & Doa Selamat</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Work+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tooplate-event-invitation.css">
-<!--
-
-Tooplate 2152 Event Invitation
-
-https://www.tooplate.com/view/2152-event-invitation
-
-Free HTML CSS Template
-
--->
 </head>
 <body>
-    <!-- Dark Mode Toggle -->
     <div class="theme-toggle">
         <div class="theme-option light-option" id="lightMode" title="Light Mode"></div>
         <div class="theme-option dark-option" id="darkMode" title="Dark Mode"></div>
     </div>
 
-    <!-- Decorative Shapes -->
     <div class="bg-shapes">
         <div class="shape shape-1"></div>
         <div class="shape shape-2"></div>
@@ -33,12 +22,13 @@ Free HTML CSS Template
     </div>
 
     <div class="container">
-        <!-- Hero Section - Split Layout -->
         <section class="hero-section">
             <div class="hero-content">
-                <div class="hero-badge">Event Invitation</div>
-                <h1 class="hero-title">You're <strong>Invited</strong></h1>
-                <p class="hero-description">Join us for an exceptional gathering with colleagues and friends. An evening of connection, celebration, and memorable moments.</p>
+                <div class="hero-badge">Undangan Majlis</div>
+                <h1 class="hero-title">Kesyukuran<br><strong>& Doa Selamat</strong></h1>
+                <p class="hero-description">
+                    Dengan penuh kesyukuran ke hadrat Ilahi, kami <strong>Zullkeffle & Nor Ana Aziati</strong> dengan segala hormatnya menjemput Dato'/Datin/Tuan/Puan seisi keluarga ke majlis kami.
+                </p>
             </div>
 
             <div class="hero-details">
@@ -51,8 +41,9 @@ Free HTML CSS Template
                             </svg>
                         </div>
                         <div class="detail-info">
-                            <div class="detail-label">Date</div>
-                            <div class="detail-value">December 31, 2025</div>
+                            <div class="detail-label">Tarikh</div>
+                            <div class="detail-value" style="font-size: 1.5rem;">18 April 2026</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">(Sabtu)</div>
                         </div>
                     </div>
                 </div>
@@ -66,8 +57,12 @@ Free HTML CSS Template
                             </svg>
                         </div>
                         <div class="detail-info">
-                            <div class="detail-label">Time</div>
-                            <div class="detail-value">5:00 PM - 10:00 PM</div>
+                            <div class="detail-label">Aturcara</div>
+                            <div class="detail-value" style="font-size: 1.5rem;">11:00 Pagi</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">
+                                <strong>11:00 AM:</strong> Bacaan Yaasin & Tahlil<br>
+                                <strong>12:00 PM - 6:00 PM:</strong> Jamuan Makan
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -81,117 +76,118 @@ Free HTML CSS Template
                             </svg>
                         </div>
                         <div class="detail-info">
-                            <div class="detail-label">Location</div>
-                            <div class="detail-value">Grand Ballroom</div>
+                            <div class="detail-label">Lokasi</div>
+                            <div class="detail-value" style="font-size: 1.5rem;">Kodiang, Kedah</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">
+                                43, Kampong Tanjung,<br>Padang Sera<br>
+                                <a href="https://maps.app.goo.gl/nyeibgDFUXOrfuud8" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 4px;">🗺️ Buka Google Maps</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Countdown Section -->
         <div class="countdown-wrapper">
             <div class="countdown-inner">
-                <div class="countdown-label">Time Until Event</div>
+                <div class="countdown-label">Menghitung Hari</div>
                 <div class="countdown" id="countdown">
                     <div class="countdown-item">
                         <div class="countdown-number" id="days">0</div>
-                        <div class="countdown-unit">Days</div>
+                        <div class="countdown-unit">Hari</div>
                     </div>
                     <div class="countdown-item">
                         <div class="countdown-number" id="hours">0</div>
-                        <div class="countdown-unit">Hours</div>
+                        <div class="countdown-unit">Jam</div>
                     </div>
                     <div class="countdown-item">
                         <div class="countdown-number" id="minutes">0</div>
-                        <div class="countdown-unit">Minutes</div>
+                        <div class="countdown-unit">Minit</div>
                     </div>
                     <div class="countdown-item">
                         <div class="countdown-number" id="seconds">0</div>
-                        <div class="countdown-unit">Seconds</div>
+                        <div class="countdown-unit">Saat</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- RSVP Section -->
         <section class="rsvp-section">
             <div class="rsvp-inner">
                 <div class="success-message" id="successMessage">
                     <div class="success-icon">✓</div>
-                    <div class="success-text">Thank you! Your RSVP has been received.</div>
+                    <div class="success-text">Terima kasih! RSVP anda telah diterima.</div>
                 </div>
 
                 <div class="form-header">
-                    <h2 class="form-title">Confirm Your <strong>Attendance</strong></h2>
-                    <p class="form-subtitle">We'd love to have you join us for this special occasion</p>
+                    <h2 class="form-title">Sahkan <strong>Kehadiran</strong></h2>
+                    <p class="form-subtitle">Semoga kehadiran Dato'/Datin/Tuan/Puan menambah keberkatan dan keceriaan majlis ini.</p>
                 </div>
 
                 <form id="rsvpForm">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="firstName">First Name *</label>
-                            <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                            <label for="firstName">Nama Pertama *</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Ahmad" required>
                         </div>
                         <div class="form-group">
-                            <label for="lastName">Last Name *</label>
-                            <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                            <label for="lastName">Nama Akhir *</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Ali" required>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                        <label for="email">Alamat Emel</label>
+                        <input type="email" id="email" name="email" placeholder="ahmad@contoh.com">
                     </div>
 
                     <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000">
+                        <label for="phone">Nombor Telefon *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="012-3456789" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Will You Be Attending? *</label>
+                        <label>Sudi Hadir? *</label>
                         <div class="rsvp-options">
                             <div class="rsvp-option">
                                 <input type="radio" id="attending" name="attending" value="yes" required>
-                                <label for="attending">Yes, I'll attend</label>
+                                <label for="attending">Ya, saya hadir</label>
                             </div>
                             <div class="rsvp-option">
                                 <input type="radio" id="notAttending" name="attending" value="no">
-                                <label for="notAttending">Can't make it</label>
+                                <label for="notAttending">Maaf, tidak dapat hadir</label>
                             </div>
                             <div class="rsvp-option">
                                 <input type="radio" id="maybe" name="attending" value="maybe">
-                                <label for="maybe">Not sure yet</label>
+                                <label for="maybe">Belum pasti</label>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="guests">Number of Guests</label>
+                        <label for="guests">Jumlah Tetamu (Termasuk Anda)</label>
                         <select id="guests" name="guests">
-                            <option value="1">1 Guest</option>
-                            <option value="2">2 Guests</option>
-                            <option value="3">3 Guests</option>
-                            <option value="4">4 Guests</option>
-                            <option value="5">5+ Guests</option>
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                            <option value="3">3 Orang</option>
+                            <option value="4">4 Orang</option>
+                            <option value="5">5+ Orang</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="dietary">Dietary Restrictions</label>
-                        <textarea id="dietary" name="dietary" placeholder="Please let us know of any dietary preferences or restrictions..."></textarea>
+                        <label for="dietary">Ucapan Untuk Tuan Rumah (Pilihan)</label>
+                        <textarea id="dietary" name="dietary" placeholder="Tuliskan doa atau ucapan anda di sini..."></textarea>
                     </div>
 
-                    <button type="submit" class="submit-btn">Confirm RSVP</button>
+                    <button type="submit" class="submit-btn">Hantar RSVP</button>
                 </form>
             </div>
         </section>
 
-        <!-- Footer -->
         <footer>
-            <p>Design: <a rel="nofollow" href="https://tooplate.com" target="_blank">Tooplate</a> | Professional Invitation Portal</p>
-            <p>Customizable template for corporate events and professional gatherings</p>
+            <p>Design Template by <a rel="nofollow" href="https://tooplate.com" target="_blank">Tooplate</a></p>
+            <p>Disesuaikan untuk Majlis Kesyukuran & Doa Selamat</p>
         </footer>
     </div>
 <script src="tooplate-event-scripts.js"></script>
