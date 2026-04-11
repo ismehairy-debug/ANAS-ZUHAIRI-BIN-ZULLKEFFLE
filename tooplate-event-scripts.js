@@ -26,10 +26,10 @@ darkModeBtn.addEventListener('click', () => {
    lightModeBtn.classList.remove('active');
 });
 
-// Countdown Timer (DIBAIKI UNTUK IPHONE/SAFARI)
+// Countdown Timer (DIBAIKI UNTUK SEMUA PERANTI)
 function updateCountdown() {
-   // Format ISO 8601 dijamin berfungsi pada semua peranti
-   const eventDate = new Date('2026-04-18T11:00:00+08:00').getTime();
+   // Menggunakan format nombor: Tahun, Bulan(0-11), Hari, Jam, Minit, Saat. April = 3.
+   const eventDate = new Date(2026, 3, 18, 11, 0, 0).getTime();
    const now = new Date().getTime();
    const difference = eventDate - now;
 
@@ -39,18 +39,34 @@ function updateCountdown() {
       const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
-      document.getElementById('days').textContent = String(days).padStart(2, '0');
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      // Pastikan elemen wujud sebelum cuba mengubah textContent
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      if (daysEl && hoursEl && minutesEl && secondsEl) {
+         daysEl.textContent = String(days).padStart(2, '0');
+         hoursEl.textContent = String(hours).padStart(2, '0');
+         minutesEl.textContent = String(minutes).padStart(2, '0');
+         secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
    } else {
-      document.getElementById('days').textContent = '00';
-      document.getElementById('hours').textContent = '00';
-      document.getElementById('minutes').textContent = '00';
-      document.getElementById('seconds').textContent = '00';
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      if (daysEl && hoursEl && minutesEl && secondsEl) {
+         daysEl.textContent = '00';
+         hoursEl.textContent = '00';
+         minutesEl.textContent = '00';
+         secondsEl.textContent = '00';
+      }
    }
 }
 
+// Jalankan segera, kemudian setiap 1 saat
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
@@ -113,7 +129,6 @@ if (rsvpForm) {
           })
           .catch(error => {
              console.error('Error:', error);
-             // Sekiranya ada ralat luaran, kita masih paparkan amaran yang jelas
              alert('Maaf, ada ralat sambungan semasa menghantar RSVP. Sila semak internet anda dan cuba lagi.');
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
