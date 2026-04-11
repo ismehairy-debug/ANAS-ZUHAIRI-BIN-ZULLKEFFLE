@@ -3,241 +3,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FYP Dashboard | Anas Zuhairi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Anas Zuhairi | FYP OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* --- CORE STYLES & VARIABLES --- */
+        /* --- ENTERPRISE CSS ARCHITECTURE --- */
         :root {
-            --bg-dark: #09090b;
-            --bg-card: #18181b;
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.5);
-            --text-main: #f4f4f5;
-            --text-muted: #a1a1aa;
-            --border: #27272a;
+            --surface-1: #0f172a;
+            --surface-2: #1e293b;
+            --surface-3: #334155;
+            --accent-primary: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        
+        body { background: var(--surface-1); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
 
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            display: flex;
-            min-height: 100vh;
-        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--surface-1); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 4px; }
 
-        /* --- SIDEBAR NAVIGATION --- */
+        /* --- SIDEBAR NAV --- */
         .sidebar {
-            width: 300px;
-            background: var(--bg-card);
-            border-right: 1px solid var(--border);
-            padding: 40px 20px;
+            width: 280px;
+            background: var(--surface-2);
+            border-right: 1px solid var(--surface-3);
             display: flex;
             flex-direction: column;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
+            padding: 24px;
+            z-index: 10;
         }
 
-        .profile-section { text-align: center; margin-bottom: 40px; }
-        
-        .avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
-            margin: 0 auto 15px;
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 40px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            font-weight: 700;
-            box-shadow: 0 0 20px var(--accent-glow);
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .student-name { font-size: 1.5rem; font-weight: 700; color: #fff; }
-        .role { color: var(--accent); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-
-        .sv-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border);
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 20px;
+        .nav-btn {
+            background: transparent;
+            color: var(--text-dim);
+            border: none;
+            padding: 16px 20px;
             text-align: left;
-        }
-        .sv-card span { display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
-        .sv-card strong { font-size: 1rem; color: #fff; }
-
-        /* --- MAIN CONTENT AREA --- */
-        .main-content {
-            margin-left: 300px;
-            padding: 60px;
-            width: calc(100% - 300px);
-            max-width: 1200px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+            font-weight: 500;
         }
 
-        .header-title { font-size: 3rem; font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
-        .project-status {
-            display: inline-block;
-            background: rgba(34, 197, 94, 0.1);
-            color: #22c55e;
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            margin-bottom: 40px;
+        .nav-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+        .nav-btn.active { background: var(--accent-primary); color: var(--surface-1); box-shadow: 0 4px 15px var(--accent-glow); }
+
+        /* --- MAIN APP WINDOW --- */
+        .app-window {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
         }
 
-        /* --- DASHBOARD GRIDS --- */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 50px; }
-        
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
+        .topbar {
+            height: 80px;
+            border-bottom: 1px solid var(--surface-3);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            justify-content: space-between;
+        }
+
+        .view-section {
+            padding: 40px;
+            overflow-y: auto;
+            height: calc(100vh - 80px);
+            display: none; /* Hidden by default, JS handles showing */
+            animation: fadeSlideUp 0.4s ease-out forwards;
+        }
+        .view-section.active { display: block; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- COMPONENTS --- */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--surface-3);
+            border-radius: 20px;
             padding: 30px;
-            transition: transform 0.3s ease;
+            margin-bottom: 30px;
         }
-        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
-        .card h2 { font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .card h2 i { color: var(--accent); }
 
-        /* --- TIMELINE (FOR YOUR FUTURE UPDATES) --- */
-        .timeline-section { margin-top: 50px; }
-        .timeline { border-left: 2px solid var(--border); padding-left: 30px; margin-top: 30px; position: relative; }
-        
-        .timeline-item { margin-bottom: 40px; position: relative; }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -37px;
-            top: 0;
-            width: 12px;
-            height: 12px;
-            background: var(--accent);
-            border-radius: 50%;
-            border: 4px solid var(--bg-dark);
-            box-shadow: 0 0 10px var(--accent-glow);
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        .stat-box { border-left: 4px solid var(--accent-primary); padding-left: 20px; }
+        .stat-value { font-size: 2.5rem; font-weight: 700; margin-top: 10px; }
+
+        /* --- TASK MANAGER (KANBAN) --- */
+        .input-group { display: flex; gap: 10px; margin-bottom: 30px; }
+        input[type="text"] {
+            flex: 1;
+            background: var(--surface-1);
+            border: 1px solid var(--surface-3);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
         }
-        .timeline-date { font-size: 0.85rem; color: var(--accent); font-weight: 600; letter-spacing: 1px; margin-bottom: 5px; display: block; }
-        .timeline-content {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
+        input[type="text"]:focus { border-color: var(--accent-primary); }
+        
+        .btn {
+            background: var(--accent-primary);
+            color: var(--surface-1);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px var(--accent-glow); }
+
+        .task-list { display: flex; flex-direction: column; gap: 15px; }
+        .task-item {
+            background: var(--surface-2);
             padding: 20px;
             border-radius: 12px;
+            border: 1px solid var(--surface-3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .timeline-content h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .delete-btn { background: #ef4444; color: white; padding: 8px 15px; border-radius: 8px; border: none; cursor: pointer; }
 
-        /* Responsive Design */
-        @media (max-width: 900px) {
-            body { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); padding: 20px; }
-            .main-content { margin-left: 0; width: 100%; padding: 30px 20px; }
-            .grid-2 { grid-template-columns: 1fr; }
-        }
     </style>
 </head>
 <body>
 
-    <aside class="sidebar">
-        <div class="profile-section">
-            <div class="avatar">AZ</div>
-            <div class="student-name">Anas Zuhairi</div>
-            <div class="role">Lead Researcher / Developer</div>
-            
-            <div class="sv-card">
-                <span>Supervised By</span>
-                <strong>[Dr. Supervisor Name Here]</strong>
-            </div>
-            
-            <div class="sv-card" style="margin-top: 10px;">
-                <span>University / Faculty</span>
-                <strong>[Your University Name]</strong>
-            </div>
-        </div>
-    </aside>
+    <nav class="sidebar">
+        <div class="brand">🚀 FYP OS</div>
+        <button class="nav-btn active" onclick="switchView('dashboard', this)">Dashboard</button>
+        <button class="nav-btn" onclick="switchView('tasks', this)">Task Manager</button>
+        <button class="nav-btn" onclick="switchView('notes', this)">Research Notes</button>
+    </nav>
 
-    <main class="main-content">
+    <main class="app-window">
         
-        <div class="project-status">🟢 Project Status: Active Development</div>
-        
-        <h1 class="header-title">[Your Official FYP Project Title Goes Here]</h1>
+        <header class="topbar">
+            <h2>Anas Zuhairi - Final Year Project</h2>
+            <div style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 8px 16px; border-radius: 50px; font-weight: 700; border: 1px solid var(--success);">
+                SYSTEM ONLINE
+            </div>
+        </header>
 
-        <div class="grid-2">
-            <div class="card" style="grid-column: 1 / -1;">
-                <h2>📝 Project Introduction / Abstract</h2>
-                <p style="color: var(--text-muted); font-size: 1.1rem;">
-                    Write the introduction to your project here. Explain what problem you are trying to solve, why it is important, and what the main goal of your Final Year Project is. This acts as the main elevator pitch for anyone visiting your website.
+        <section id="dashboard" class="view-section active">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">Project Overview</h1>
+            <p style="color: var(--text-dim); font-size: 1.2rem; margin-bottom: 40px;">Welcome to your central command center.</p>
+
+            <div class="grid-layout">
+                <div class="glass-card stat-box">
+                    <p style="color: var(--text-dim); text-transform: uppercase;">Current Phase</p>
+                    <div class="stat-value">Development</div>
+                </div>
+                <div class="glass-card stat-box" style="border-left-color: var(--success);">
+                    <p style="color: var(--text-dim); text-transform: uppercase;">System Health</p>
+                    <div class="stat-value" style="color: var(--success);">Optimal</div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2>Project Abstract</h2>
+                <p style="margin-top: 15px; line-height: 1.8; color: var(--text-dim);">
+                    Replace this text with your formal project introduction. Explain the problem, the proposed solution, and the technologies you are using to build it. This dashboard is built to scale with your project's complexity.
                 </p>
             </div>
+        </section>
 
-            <div class="card">
-                <h2>🎯 Key Objectives</h2>
-                <ul style="color: var(--text-muted); margin-left: 20px;">
-                    <li style="margin-bottom: 10px;">Objective 1: Analyze existing systems...</li>
-                    <li style="margin-bottom: 10px;">Objective 2: Develop a prototype for...</li>
-                    <li>Objective 3: Evaluate the performance of...</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <h2>⚙️ Methodology & Stack</h2>
-                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
-                    <span style="background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 6px; font-size: 0.9rem;">Python</span>
-                    <span style="background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 6px; font-size: 0.9rem;">Data Analysis</span>
-                    <span style="background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 6px; font-size: 0.9rem;">GitHub Pages</span>
+        <section id="tasks" class="view-section">
+            <h1 style="font-size: 3rem; margin-bottom: 30px;">Task Manager</h1>
+            
+            <div class="glass-card">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Enter a new FYP task (e.g., 'Finish Chapter 2 Literature Review')...">
+                    <button class="btn" onclick="addTask()">Add Task</button>
                 </div>
-            </div>
-        </div>
-
-        <div class="timeline-section">
-            <h2 style="font-size: 2rem; margin-bottom: 10px;">🚀 Progress Updates</h2>
-            <p style="color: var(--text-muted);">A chronological log of my project milestones.</p>
-
-            <div class="timeline">
                 
-                <div class="timeline-item">
-                    <span class="timeline-date">APRIL 2026</span>
-                    <div class="timeline-content">
-                        <h3>Project Foundation Established</h3>
-                        <p style="color: var(--text-muted);">
-                            Successfully deployed the initial project dashboard using GitHub Pages. Finalized the project title and core objectives with my supervisor.
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">MARCH 2026</span>
-                    <div class="timeline-content">
-                        <h3>Proposal Acceptance</h3>
-                        <p style="color: var(--text-muted);">
-                            Project proposal was officially pitched and approved by the faculty panel. Began initial literature review.
-                        </p>
-                    </div>
-                </div>
-
+                <div id="taskList" class="task-list"></div> 
             </div>
-        </div>
+        </section>
+
+        <section id="notes" class="view-section">
+            <h1 style="font-size: 3rem; margin-bottom: 30px;">Research Notes</h1>
+            
+            <div class="glass-card">
+                <p style="color: var(--text-dim); margin-bottom: 20px;">Store links, academic references, and quick thoughts here.</p>
+                <textarea id="noteInput" rows="4" style="width: 100%; background: var(--surface-1); border: 1px solid var(--surface-3); color: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; resize: none;" placeholder="Type a note..."></textarea>
+                <button class="btn" onclick="addNote()">Save Note</button>
+            </div>
+
+            <div id="noteList" class="grid-layout"></div>
+        </section>
 
     </main>
 
     <script>
-        // This makes the timeline items fade in smoothly when scrolling
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.card, .timeline-item');
-            cards.forEach((card, index) => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-                card.style.transition = 'all 0.6s ease-out';
-                setTimeout(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }, index * 150);
+        // 1. Navigation Logic
+        function switchView(viewId, btnElement) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            
+            // Show selected section and highlight button
+            document.getElementById(viewId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        // 2. Data Persistence (Local Storage)
+        let tasks = JSON.parse(localStorage.getItem('fypTasks')) || [];
+        let notes = JSON.parse(localStorage.getItem('fypNotes')) || [];
+
+        // 3. Task Management System
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            list.innerHTML = '';
+            
+            if(tasks.length === 0) {
+                list.innerHTML = '<p style="color: gray; text-align: center; padding: 20px;">No tasks yet. You are all caught up!</p>';
+                return;
+            }
+
+            tasks.forEach((task, index) => {
+                list.innerHTML += `
+                    <div class="task-item">
+                        <span style="font-size: 1.1rem;">${task}</span>
+                        <button class="delete-btn" onclick="deleteTask(${index})">Complete</button>
+                    </div>
+                `;
             });
-        });
+        }
+
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            if(input.value.trim() !== '') {
+                tasks.push(input.value.trim());
+                localStorage.setItem('fypTasks', JSON.stringify(tasks));
+                input.value = '';
+                renderTasks();
+            }
+        }
+
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            localStorage.setItem('fypTasks', JSON.stringify(tasks));
+            renderTasks();
+        }
+
+        // 4. Notes System
+        function renderNotes() {
+            const list = document.getElementById('noteList');
+            list.innerHTML = '';
+            notes.forEach((note, index) => {
+                list.innerHTML += `
+                    <div class="glass-card" style="margin-bottom: 0;">
+                        <p style="line-height: 1.6;">${note}</p>
+                        <button style="margin-top: 15px; background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 5px 10px; border-radius: 6px; cursor: pointer;" onclick="deleteNote(${index})">Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        function addNote() {
+            const input = document.getElementById('noteInput');
+            if(input.value.trim() !== '') {
+                notes.unshift(input.value.trim()); // Add to beginning
+                localStorage.setItem('fypNotes', JSON.stringify(notes));
+                input.value = '';
+                renderNotes();
+            }
+        }
+
+        function deleteNote(index) {
+            notes.splice(index, 1);
+            localStorage.setItem('fypNotes', JSON.stringify(notes));
+            renderNotes();
+        }
+
+        // 5. Initialize App
+        window.onload = () => {
+            renderTasks();
+            renderNotes();
+        };
     </script>
 </body>
 </html>
