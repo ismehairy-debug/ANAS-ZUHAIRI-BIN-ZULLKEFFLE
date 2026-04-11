@@ -88,14 +88,14 @@ if (rsvpForm) {
              body: JSON.stringify(data)
           })
           .then(() => {
-             // Bina pautan Google Calendar
+             // Bina pautan Google Calendar untuk tetamu
              const eventTitle = encodeURIComponent("Majlis Kesyukuran & Doa Selamat");
              const eventLocation = encodeURIComponent("43, Kampong Tanjung, Padang Sera, Kodiang, Kedah");
              const eventDetails = encodeURIComponent("Jemputan ke Majlis Kesyukuran Keluarga Zullkeffle & Nor Ana Aziati");
              // Format tarikh: 2026-04-18 (Jam 11:00 AM - 06:00 PM)
              const gCalLink = `https://www.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&location=${eventLocation}&dates=20260418T030000Z%2F20260418T100000Z`;
              
-             // Masukkan link ke butang kalendar
+             // Masukkan link ke butang kalendar dalam mesej berjaya
              const calendarBtn = document.getElementById('calendarBtn');
              if (calendarBtn) {
                  calendarBtn.href = gCalLink;
