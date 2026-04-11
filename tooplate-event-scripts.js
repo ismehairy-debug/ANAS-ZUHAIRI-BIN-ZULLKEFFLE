@@ -26,9 +26,8 @@ darkModeBtn.addEventListener('click', () => {
    lightModeBtn.classList.remove('active');
 });
 
-// Countdown Timer - FIX APPLIED HERE
+// Countdown Timer
 function updateCountdown() {
-   // Format changed to 'Month DD, YYYY HH:MM:SS' to fix the "00 00 00 00" error
    const eventDate = new Date('April 18, 2026 11:00:00').getTime();
    const now = new Date().getTime();
    const difference = eventDate - now;
@@ -54,58 +53,80 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// Form Handling - EMAIL SENDER ADDED HERE
+// --- LIVE COUNTER & GOOGLE SHEETS FORM HANDLING ---
+
+// Link Google Apps Script anda yang tepat
+const scriptURL = 'https://script.google.com/macros/s/AKfycbxqXNRUYwWlin6UvY0HvOiYkg3ZVABG1rkTLRzD1A6hNC9IJhAqZNaVZmjUKu7XkgqtXg/exec';
+
+// 1. Fungsi Dapatkan jumlah tetamu terkini (Live Counter)
+function fetchGuestCount() {
+   const countDisplay = document.getElementById('liveGuestCount');
+   if (!countDisplay) return; 
+   
+   fetch(scriptURL)
+      .then(response => response.json())
+      .then(data => {
+         countDisplay.textContent = data.total + " Orang";
+      })
+      .catch(error => {
+         console.error('Error fetching count:', error);
+         countDisplay.textContent = "Data tidak tersedia";
+      });
+}
+
+// Jalankan fungsi pengiraan semasa website dibuka
+fetchGuestCount();
+
+// 2. Fungsi Hantar data form ke Google Sheets
 const rsvpForm = document.getElementById('rsvpForm');
 const successMessage = document.getElementById('successMessage');
 
-rsvpForm.addEventListener('submit', function (e) {
-   e.preventDefault();
+if (rsvpForm) {
+    rsvpForm.addEventListener('submit', function (e) {
+       e.preventDefault();
 
-   const formData = new FormData(rsvpForm);
-   
-   // Translated labels so the email you receive is clean and easy to read
-   const data = {
-      Nama_Pertama: formData.get('firstName'),
-      Nama_Akhir: formData.get('lastName'),
-      Emel: formData.get('email'),
-      Telefon: formData.get('phone'),
-      Kehadiran: formData.get('attending'),
-      Jumlah_Tetamu: formData.get('guests'),
-      Ucapan: formData.get('dietary'),
-      Masa_Hantar: new Date().toLocaleString()
-   };
+       // Tukar teks butang supaya tetamu tahu data sedang dihantar
+       const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+       const originalBtnText = submitBtn.textContent;
+       submitBtn.textContent = 'Menghantar...';
+       submitBtn.disabled = true;
 
-   // Your FormSubmit URL linked to your email
-   const scriptURL = 'https://formsubmit.co/ajax/ismehairy@gmail.com';
+       const formData = new FormData(rsvpForm);
+       const data = {
+          firstName: formData.get('firstName'),
+          lastName: formData.get('lastName'),
+          phone: formData.get('phone'),
+          attending: formData.get('attending'),
+          guests: formData.get('guests'),
+          dietary: formData.get('dietary')
+       };
 
-   // Send to FormSubmit via AJAX
-   fetch(scriptURL, {
-         method: 'POST',
-         headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-         },
-         body: JSON.stringify(data)
-      })
-      .then(response => response.json())
-      .then(result => {
-         console.log('Success:', result);
+       // Hantar ke Google Sheets secara terus
+       fetch(scriptURL, {
+             method: 'POST',
+             body: JSON.stringify(data),
+             headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+          })
+          .then(response => response.json())
+          .then(result => {
+             // Tunjuk mesej berjaya
+             successMessage.classList.add('show');
+             rsvpForm.reset();
+             
+             // Update nombor live counter serta merta selepas hantar!
+             fetchGuestCount();
 
-         // Show success message
-         successMessage.classList.add('show');
-         rsvpForm.reset();
+             submitBtn.textContent = originalBtnText;
+             submitBtn.disabled = false;
 
-         setTimeout(() => {
-            successMessage.classList.remove('show');
-         }, 5000);
-
-         successMessage.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center'
-         });
-      })
-      .catch(error => {
-         console.error('Error:', error);
-         alert('Maaf, ada ralat semasa menghantar RSVP. Sila cuba lagi.');
-      });
-});
+             setTimeout(() => { successMessage.classList.remove('show'); }, 5000);
+             successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          })
+          .catch(error => {
+             console.error('Error:', error);
+             alert('Maaf, ada ralat semasa menghantar RSVP. Sila cuba lagi.');
+             submitBtn.textContent = originalBtnText;
+             submitBtn.disabled = false;
+          });
+    });
+}
