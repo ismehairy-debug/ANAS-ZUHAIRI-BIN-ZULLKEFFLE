@@ -55,8 +55,8 @@ setInterval(updateCountdown, 1000);
 
 // --- LIVE COUNTER & GOOGLE SHEETS FORM HANDLING ---
 
-// Link Google Apps Script anda yang tepat
-const scriptURL = 'https://script.google.com/macros/s/AKfycbxqXNRUYwWlin6UvY0HvOiYkg3ZVABG1rkTLRzD1A6hNC9IJhAqZNaVZmjUKu7XkgqtXg/exec';
+// URL Web App Baru Anda
+const scriptURL = 'https://script.google.com/macros/s/AKfycbysACZHSs2sNyguJd8DA-9s6rEP38GwH_0FGJq41fO4KE5gyW0XClPXm4yAO0YT7-TtjA/exec';
 
 // 1. Fungsi Dapatkan jumlah tetamu terkini (Live Counter)
 function fetchGuestCount() {
@@ -66,7 +66,7 @@ function fetchGuestCount() {
    fetch(scriptURL)
       .then(response => response.json())
       .then(data => {
-         countDisplay.textContent = data.total + " Orang";
+         countDisplay.textContent = (data.total || 0) + " Orang";
       })
       .catch(error => {
          console.error('Error fetching count:', error);
@@ -74,7 +74,7 @@ function fetchGuestCount() {
       });
 }
 
-// Jalankan fungsi pengiraan semasa website dibuka
+// Jalankan semasa website dibuka
 fetchGuestCount();
 
 // 2. Fungsi Hantar data form ke Google Sheets
@@ -85,7 +85,6 @@ if (rsvpForm) {
     rsvpForm.addEventListener('submit', function (e) {
        e.preventDefault();
 
-       // Tukar teks butang supaya tetamu tahu data sedang dihantar
        const submitBtn = rsvpForm.querySelector('button[type="submit"]');
        const originalBtnText = submitBtn.textContent;
        submitBtn.textContent = 'Menghantar...';
@@ -101,29 +100,29 @@ if (rsvpForm) {
           dietary: formData.get('dietary')
        };
 
-       // Hantar ke Google Sheets secara terus (DENGAN BYPASS CORS)
+       // Guna mode 'no-cors' untuk mengelak sekatan browser
        fetch(scriptURL, {
              method: 'POST',
-             mode: 'no-cors', // <--- INI KOD RAHSIA UNTUK ELAK ERROR
+             mode: 'no-cors', 
              headers: {
                  'Content-Type': 'text/plain'
              },
              body: JSON.stringify(data)
           })
-          .then(response => {
-             // Tunjuk mesej berjaya
+          .then(() => {
+             // Kerana 'no-cors', kita terus anggap berjaya
              successMessage.classList.add('show');
              rsvpForm.reset();
              
-             // Beri masa 2 saat untuk Google Sheets proses data, kemudian baru update nombor
+             // Beri masa 2 saat untuk Google Sheets proses, kemudian update nombor
              setTimeout(() => {
                  fetchGuestCount();
-             }, 2000);
+             }, 2500);
 
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
 
-             setTimeout(() => { successMessage.classList.remove('show'); }, 5000);
+             setTimeout(() => { successMessage.classList.remove('show'); }, 6000);
              successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
           })
           .catch(error => {
