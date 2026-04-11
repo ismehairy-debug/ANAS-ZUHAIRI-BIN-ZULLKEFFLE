@@ -53,7 +53,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// --- GOOGLE SHEETS FORM HANDLING ---
+// --- GOOGLE SHEETS & TELEGRAM NOTIFICATION ---
 const scriptURL = 'https://script.google.com/macros/s/AKfycbysACZHSs2sNyguJd8DA-9s6rEP38GwH_0FGJq41fO4KE5gyW0XClPXm4yAO0YT7-TtjA/exec';
 
 const rsvpForm = document.getElementById('rsvpForm');
@@ -70,8 +70,8 @@ if (rsvpForm) {
 
        const formData = new FormData(rsvpForm);
        const data = {
-          firstName: formData.get('fullName'), // Menggunakan Nama Penuh
-          lastName: '-', // Kosongkan kerana guna Nama Penuh
+          firstName: formData.get('fullName'), 
+          lastName: '-', 
           email: formData.get('email'),
           phone: formData.get('phone'),
           attending: formData.get('attending'),
@@ -79,7 +79,6 @@ if (rsvpForm) {
           dietary: formData.get('dietary')
        };
 
-       // Hantar ke Google Sheets
        fetch(scriptURL, {
              method: 'POST',
              mode: 'no-cors', 
@@ -93,11 +92,14 @@ if (rsvpForm) {
              const eventTitle = encodeURIComponent("Majlis Kesyukuran & Doa Selamat");
              const eventLocation = encodeURIComponent("43, Kampong Tanjung, Padang Sera, Kodiang, Kedah");
              const eventDetails = encodeURIComponent("Jemputan ke Majlis Kesyukuran Keluarga Zullkeffle & Nor Ana Aziati");
-             // Tarikh: 18 April 2026, 11 AM - 6 PM (Masa UTC lebih kurang)
+             // Format tarikh: 2026-04-18 (Jam 11:00 AM - 06:00 PM)
              const gCalLink = `https://www.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&location=${eventLocation}&dates=20260418T030000Z%2F20260418T100000Z`;
              
              // Masukkan link ke butang kalendar
-             document.getElementById('calendarBtn').href = gCalLink;
+             const calendarBtn = document.getElementById('calendarBtn');
+             if (calendarBtn) {
+                 calendarBtn.href = gCalLink;
+             }
 
              // Tunjuk mesej berjaya
              successMessage.classList.add('show');
