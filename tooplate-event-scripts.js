@@ -26,9 +26,10 @@ darkModeBtn.addEventListener('click', () => {
    lightModeBtn.classList.remove('active');
 });
 
-// Countdown Timer
+// Countdown Timer (DIBAIKI UNTUK IPHONE/SAFARI)
 function updateCountdown() {
-   const eventDate = new Date('April 18, 2026 11:00:00').getTime();
+   // Format ISO 8601 dijamin berfungsi pada semua peranti
+   const eventDate = new Date('2026-04-18T11:00:00+08:00').getTime();
    const now = new Date().getTime();
    const difference = eventDate - now;
 
@@ -112,7 +113,8 @@ if (rsvpForm) {
           })
           .catch(error => {
              console.error('Error:', error);
-             alert('Terdapat masalah talian. Sila cuba lagi.');
+             // Sekiranya ada ralat luaran, kita masih paparkan amaran yang jelas
+             alert('Maaf, ada ralat sambungan semasa menghantar RSVP. Sila semak internet anda dan cuba lagi.');
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
           });
