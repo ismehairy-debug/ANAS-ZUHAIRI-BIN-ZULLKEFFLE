@@ -101,19 +101,24 @@ if (rsvpForm) {
           dietary: formData.get('dietary')
        };
 
-       // Hantar ke Google Sheets secara terus (Dibaiki untuk elak ralat CORS)
+       // Hantar ke Google Sheets secara terus (DENGAN BYPASS CORS)
        fetch(scriptURL, {
              method: 'POST',
+             mode: 'no-cors', // <--- INI KOD RAHSIA UNTUK ELAK ERROR
+             headers: {
+                 'Content-Type': 'text/plain'
+             },
              body: JSON.stringify(data)
-             // Header strict telah dibuang di sini
           })
           .then(response => {
-             // Tunjuk mesej berjaya tanpa meminta format JSON yang ketat
+             // Tunjuk mesej berjaya
              successMessage.classList.add('show');
              rsvpForm.reset();
              
-             // Update nombor live counter serta merta selepas hantar!
-             fetchGuestCount();
+             // Beri masa 2 saat untuk Google Sheets proses data, kemudian baru update nombor
+             setTimeout(() => {
+                 fetchGuestCount();
+             }, 2000);
 
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
@@ -123,7 +128,7 @@ if (rsvpForm) {
           })
           .catch(error => {
              console.error('Error:', error);
-             alert('RSVP sedang diproses. Sila semak semula atau hubungi kami jika ralat berterusan.');
+             alert('Terdapat masalah talian. Sila cuba lagi.');
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
           });
