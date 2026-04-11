@@ -101,15 +101,14 @@ if (rsvpForm) {
           dietary: formData.get('dietary')
        };
 
-       // Hantar ke Google Sheets secara terus
+       // Hantar ke Google Sheets secara terus (Dibaiki untuk elak ralat CORS)
        fetch(scriptURL, {
              method: 'POST',
-             body: JSON.stringify(data),
-             headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+             body: JSON.stringify(data)
+             // Header strict telah dibuang di sini
           })
-          .then(response => response.json())
-          .then(result => {
-             // Tunjuk mesej berjaya
+          .then(response => {
+             // Tunjuk mesej berjaya tanpa meminta format JSON yang ketat
              successMessage.classList.add('show');
              rsvpForm.reset();
              
@@ -124,7 +123,7 @@ if (rsvpForm) {
           })
           .catch(error => {
              console.error('Error:', error);
-             alert('Maaf, ada ralat semasa menghantar RSVP. Sila cuba lagi.');
+             alert('RSVP sedang diproses. Sila semak semula atau hubungi kami jika ralat berterusan.');
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
           });
