@@ -53,31 +53,9 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// --- LIVE COUNTER & GOOGLE SHEETS FORM HANDLING ---
-
-// URL Web App Baru Anda
+// --- GOOGLE SHEETS FORM HANDLING ---
 const scriptURL = 'https://script.google.com/macros/s/AKfycbysACZHSs2sNyguJd8DA-9s6rEP38GwH_0FGJq41fO4KE5gyW0XClPXm4yAO0YT7-TtjA/exec';
 
-// 1. Fungsi Dapatkan jumlah tetamu terkini (Live Counter)
-function fetchGuestCount() {
-   const countDisplay = document.getElementById('liveGuestCount');
-   if (!countDisplay) return; 
-   
-   fetch(scriptURL)
-      .then(response => response.json())
-      .then(data => {
-         countDisplay.textContent = (data.total || 0) + " Orang";
-      })
-      .catch(error => {
-         console.error('Error fetching count:', error);
-         countDisplay.textContent = "Data tidak tersedia";
-      });
-}
-
-// Jalankan semasa website dibuka
-fetchGuestCount();
-
-// 2. Fungsi Hantar data form ke Google Sheets
 const rsvpForm = document.getElementById('rsvpForm');
 const successMessage = document.getElementById('successMessage');
 
@@ -92,15 +70,14 @@ if (rsvpForm) {
 
        const formData = new FormData(rsvpForm);
        const data = {
-          firstName: formData.get('firstName'),
-          lastName: formData.get('lastName'),
+          firstName: formData.get('fullName'), // Menggunakan Nama Penuh
+          lastName: '-', // Kosongkan kerana guna Nama Penuh
           phone: formData.get('phone'),
           attending: formData.get('attending'),
           guests: formData.get('guests'),
           dietary: formData.get('dietary')
        };
 
-       // Guna mode 'no-cors' untuk mengelak sekatan browser
        fetch(scriptURL, {
              method: 'POST',
              mode: 'no-cors', 
@@ -110,15 +87,9 @@ if (rsvpForm) {
              body: JSON.stringify(data)
           })
           .then(() => {
-             // Kerana 'no-cors', kita terus anggap berjaya
              successMessage.classList.add('show');
              rsvpForm.reset();
              
-             // Beri masa 2 saat untuk Google Sheets proses, kemudian update nombor
-             setTimeout(() => {
-                 fetchGuestCount();
-             }, 2500);
-
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
 
