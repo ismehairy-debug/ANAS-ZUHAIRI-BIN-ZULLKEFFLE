@@ -72,12 +72,14 @@ if (rsvpForm) {
        const data = {
           firstName: formData.get('fullName'), // Menggunakan Nama Penuh
           lastName: '-', // Kosongkan kerana guna Nama Penuh
+          email: formData.get('email'),
           phone: formData.get('phone'),
           attending: formData.get('attending'),
           guests: formData.get('guests'),
           dietary: formData.get('dietary')
        };
 
+       // Hantar ke Google Sheets
        fetch(scriptURL, {
              method: 'POST',
              mode: 'no-cors', 
@@ -87,13 +89,23 @@ if (rsvpForm) {
              body: JSON.stringify(data)
           })
           .then(() => {
+             // Bina pautan Google Calendar
+             const eventTitle = encodeURIComponent("Majlis Kesyukuran & Doa Selamat");
+             const eventLocation = encodeURIComponent("43, Kampong Tanjung, Padang Sera, Kodiang, Kedah");
+             const eventDetails = encodeURIComponent("Jemputan ke Majlis Kesyukuran Keluarga Zullkeffle & Nor Ana Aziati");
+             // Tarikh: 18 April 2026, 11 AM - 6 PM (Masa UTC lebih kurang)
+             const gCalLink = `https://www.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&location=${eventLocation}&dates=20260418T030000Z%2F20260418T100000Z`;
+             
+             // Masukkan link ke butang kalendar
+             document.getElementById('calendarBtn').href = gCalLink;
+
+             // Tunjuk mesej berjaya
              successMessage.classList.add('show');
              rsvpForm.reset();
              
              submitBtn.textContent = originalBtnText;
              submitBtn.disabled = false;
 
-             setTimeout(() => { successMessage.classList.remove('show'); }, 6000);
              successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
           })
           .catch(error => {

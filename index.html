@@ -114,9 +114,13 @@
 
         <section class="rsvp-section">
             <div class="rsvp-inner">
-                <div class="success-message" id="successMessage">
-                    <div class="success-icon">✓</div>
-                    <div class="success-text">Terima kasih! RSVP anda telah diterima.</div>
+                <div class="success-message" id="successMessage" style="flex-direction: column; text-align: center; padding: 30px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <div class="success-icon">✓</div>
+                        <div class="success-text">RSVP Berjaya Diterima!</div>
+                    </div>
+                    <p style="margin-bottom: 20px; font-size: 0.9rem;">Sila tekan butang di bawah untuk simpan tarikh majlis ke dalam telefon anda:</p>
+                    <a id="calendarBtn" href="#" target="_blank" style="background: white; color: var(--accent); padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: 600; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">📅 Simpan ke Google Calendar</a>
                 </div>
 
                 <div class="form-header">
