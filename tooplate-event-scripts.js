@@ -54,7 +54,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// Form Handling
+// Form Handling - EMAIL SENDER ADDED HERE
 const rsvpForm = document.getElementById('rsvpForm');
 const successMessage = document.getElementById('successMessage');
 
@@ -62,30 +62,50 @@ rsvpForm.addEventListener('submit', function (e) {
    e.preventDefault();
 
    const formData = new FormData(rsvpForm);
+   
+   // Translated labels so the email you receive is clean and easy to read
    const data = {
-      firstName: formData.get('firstName'),
-      lastName: formData.get('lastName'),
-      email: formData.get('email'),
-      phone: formData.get('phone'),
-      attending: formData.get('attending'),
-      guests: formData.get('guests'),
-      dietary: formData.get('dietary'),
-      submittedAt: new Date().toLocaleString()
+      Nama_Pertama: formData.get('firstName'),
+      Nama_Akhir: formData.get('lastName'),
+      Emel: formData.get('email'),
+      Telefon: formData.get('phone'),
+      Kehadiran: formData.get('attending'),
+      Jumlah_Tetamu: formData.get('guests'),
+      Ucapan: formData.get('dietary'),
+      Masa_Hantar: new Date().toLocaleString()
    };
 
-   // Note: You will need to add a Google Apps Script URL here if you want to collect the RSVPs in a spreadsheet!
-   const scriptURL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+   // Your FormSubmit URL linked to your email
+   const scriptURL = 'https://formsubmit.co/ajax/ismehairy@gmail.com';
 
-   // Simulation of successful submission for now
-   successMessage.classList.add('show');
-   rsvpForm.reset();
+   // Send to FormSubmit via AJAX
+   fetch(scriptURL, {
+         method: 'POST',
+         headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+         },
+         body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => {
+         console.log('Success:', result);
 
-   setTimeout(() => {
-      successMessage.classList.remove('show');
-   }, 5000);
+         // Show success message
+         successMessage.classList.add('show');
+         rsvpForm.reset();
 
-   successMessage.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-   });
+         setTimeout(() => {
+            successMessage.classList.remove('show');
+         }, 5000);
+
+         successMessage.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+         });
+      })
+      .catch(error => {
+         console.error('Error:', error);
+         alert('Maaf, ada ralat semasa menghantar RSVP. Sila cuba lagi.');
+      });
 });
